@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SystemRoles {
+  id BigInt @id @default(autoincrement())
+
+  cuid String @unique @default(cuid())
+
+  name String @unique @db.VarChar(100)
+
+  status Boolean @default(true)
+
+  created_at DateTime @default(now()) @db.Timestamptz()
+  created_by String?  @db.VarChar(100)
+  updated_at DateTime @updatedAt @db.Timestamptz()
+  updated_by String?  @db.VarChar(100)
+
+  @@map("system_roles")
+}
+
+model Permissions {
+  id BigInt @id @default(autoincrement())
+
+  cuid String @unique @default(cuid())
+
+  permission_key String @unique @db.VarChar(100)
+
+  status Boolean @default(true)
+
+  created_at DateTime @default(now()) @db.Timestamptz()
+  created_by String?  @db.VarChar(100)
+  updated_at DateTime @updatedAt @db.Timestamptz()
+  updated_by String?  @db.VarChar(100)
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  id BigInt @id @default(autoincrement())
+
+  cuid String @unique @default(cuid())
+
+  system_role_cuid String
+  permission_cuid  String
+
+  created_at DateTime @default(now()) @db.Timestamptz()
+  created_by String?  @db.VarChar(100)
+  updated_at DateTime @updatedAt @db.Timestamptz()
+  updated_by String?  @db.VarChar(100)
+
+  @@unique([system_role_cuid, permission_cuid])
+  @@map("role_permissions")
+}
+
+model UserIdentity {
+  id BigInt @id @default(autoincrement())
+
+  cuid String @unique @default(cuid())
+
+  employee_cuid    String
+  keycloak_sub     String @unique @db.VarChar(255)
+  username         String @db.VarChar(100)
+  system_role_cuid String
+
+  account_status Boolean   @default(true)
+  last_login     DateTime? @db.Timestamptz()
+
+  created_at DateTime @default(now()) @db.Timestamptz()
+  created_by String?  @db.VarChar(100)
+  updated_at DateTime @updatedAt @db.Timestamptz()
+  updated_by String?  @db.VarChar(100)
+
+  @@map("user_identities")
+}
+
+model PolicyVersion {
+  id BigInt @id @default(autoincrement())
+
+  cuid String @unique @default(cuid())
+
+  version                   String    @unique
+  status                    String
+  bundle_hash               String?
+  published_at              DateTime? @db.Timestamptz()
+  published_by_keycloak_sub String?
+
+  created_at DateTime @default(now()) @db.Timestamptz()
+  created_by String?
+  updated_at DateTime @updatedAt @db.Timestamptz()
+  updated_by String?
+
+  @@map("policy_versions")
+}
+
+model AuthorizationAuditLog {
+  id BigInt @id @default(autoincrement())
+
+  cuid String @unique @default(cuid())
+
+  actor_keycloak_sub String
+  action             String
+  entity_type        String
+  entity_cuid        String
+  before_data        Json?
+  after_data         Json?
+  created_at         DateTime @default(now()) @db.Timestamptz()
+
+  @@map("authorization_audit_logs")
+}

@@ -1,0 +1,11 @@
+meta {
+  name: Admin Navigation
+  type: http
+  seq: 5
+}
+
+get {
+  url: http://localhost:5173/api/v1/navigation?keycloak_sub=test-authz-admin
+  body: none
+  auth: none
+}

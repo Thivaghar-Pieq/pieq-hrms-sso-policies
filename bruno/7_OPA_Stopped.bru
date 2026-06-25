@@ -1,0 +1,22 @@
+meta {
+  name: OPA Stopped
+  type: http
+  seq: 7
+}
+
+post {
+  url: http://localhost:5173/api/v1/authorize
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "keycloak_sub": "test-authz-admin",
+    "permission": "employee:create"
+  }
+}

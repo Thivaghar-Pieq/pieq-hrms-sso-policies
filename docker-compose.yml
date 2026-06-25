@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pieq-hrms-authz-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pieq_hrms_authz
+      POSTGRES_USER: authz
+      POSTGRES_PASSWORD: authz_password
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U authz -d pieq_hrms_authz']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  opa:
+    image: openpolicyagent/opa:0.70.0
+    container_name: pieq-hrms-authz-opa
+    restart: unless-stopped
+    command:
+      - 'run'
+      - '--server'
+      - '--addr=0.0.0.0:8181'
+      - '/bundles'
+    ports:
+      - '8181:8181'
+    volumes:
+      - ./opa:/bundles:ro
+
+volumes:
+  postgres_data:

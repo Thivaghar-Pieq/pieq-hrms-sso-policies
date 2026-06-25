@@ -1,0 +1,22 @@
+meta {
+  name: Limited User employee view
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:5173/api/v1/authorize
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "keycloak_sub": "test-employee-user",
+    "permission": "employee:view"
+  }
+}

@@ -1,0 +1,18 @@
+import type { RequestHandler } from './$types';
+import { requireAuthzAdmin } from '$lib/server/authz/devAuthBoundary';
+import { created, fail, ok, readJson } from '$lib/server/api/responses';
+import { permissionService } from '$lib/server/services/permissionService';
+import { validatePermission } from '$lib/server/validators/admin';
+
+export const GET: RequestHandler = async () => {
+  return ok(await permissionService.list());
+};
+
+export const POST: RequestHandler = async (event) => {
+  const actor = requireAuthzAdmin(event);
+  const validation = validatePermission(await readJson(event));
+
+  if (!validation.ok) return fail('Invalid permission payload', 400, validation.errors);
+
+  return created(await permissionService.create(validation.value, actor.keycloak_sub));
+};

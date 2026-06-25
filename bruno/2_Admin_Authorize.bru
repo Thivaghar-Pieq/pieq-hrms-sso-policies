@@ -1,0 +1,22 @@
+meta {
+  name: AuthZ Admin employee create
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:5173/api/v1/authorize
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "keycloak_sub": "test-authz-admin",
+    "permission": "employee:create"
+  }
+}

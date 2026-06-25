@@ -1,0 +1,22 @@
+meta {
+  name: Publish Policy
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:5173/api/admin/policies/publish
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-keycloak-sub: test-authz-admin
+}
+
+body:json {
+  {
+    "version": "v1"
+  }
+}

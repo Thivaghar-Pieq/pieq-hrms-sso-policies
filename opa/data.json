@@ -1,0 +1,80 @@
+{
+  "hrms": {
+    "policy_version": "v6",
+    "roles": {
+      "HR": {
+        "permissions": []
+      },
+      "FINANCE": {
+        "permissions": []
+      },
+      "MANAGER": {
+        "permissions": []
+      },
+      "EMPLOYEE": {
+        "permissions": []
+      },
+      "AUTHZ_ADMIN": {
+        "permissions": [
+          "employee:view",
+          "employee:create",
+          "employee:update",
+          "employee:delete",
+          "employee-bank-details:view",
+          "employee-bank-details:update",
+          "employee-documents:view",
+          "employee-documents:upload",
+          "employee-documents:delete",
+          "department:view",
+          "department:manage",
+          "designation:view",
+          "designation:manage",
+          "attendance:view",
+          "attendance:create",
+          "attendance:update",
+          "attendance:delete",
+          "leave-type:view",
+          "leave-type:manage",
+          "leave-policy:view",
+          "leave-policy:manage",
+          "holiday:view",
+          "holiday:manage",
+          "organization-location:view",
+          "organization-location:manage",
+          "shift:view",
+          "shift:manage",
+          "salary-component:view",
+          "salary-component:manage",
+          "system-role:manage",
+          "permission:manage",
+          "role-permission:manage",
+          "user-identity:manage",
+          "policy:publish"
+        ]
+      }
+    },
+    "navigation_by_permission": {
+      "employee:view": [
+        "/employees"
+      ],
+      "department:view": [
+        "/departments"
+      ],
+      "system-role:manage": [
+        "/admin/system-roles"
+      ],
+      "permission:manage": [
+        "/admin/permissions"
+      ],
+      "role-permission:manage": [
+        "/admin/role-permissions"
+      ],
+      "user-identity:manage": [
+        "/admin/user-identities"
+      ],
+      "policy:publish": [
+        "/admin/policy-versions"
+      ]
+    }
+  }
+}
